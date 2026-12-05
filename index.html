@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parrainage bancaire</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: luxe sobre, cinématographique — peu de mots, beaucoup d'air
+   IDEA: une carte de membre privé, comme un salon de banque privée la nuit
+   PICTURE: trois cartes noires filetées d'or, la centrale baignée de lumière dorée
+   COLOUR and TYPE: noir #0b0b0d, or champagne #d9b968, argent #c9ccd1 ; Cormorant Garamond + Manrope
+   LAYOUT: titre centré sous un halo, 3 cartes, panneau de détail par banque, pied discret */
+:root{color-scheme:dark;--bg:#0b0b0d;--bg2:#111114;--ink:#f2efe8;--silver:#a9adb4;--line:rgba(217,185,104,.22);--gold:#d9b968;--gold2:#f3e2ad;--goldd:#a8873f;--g:linear-gradient(135deg,#a8873f 0%,#f3e2ad 45%,#d9b968 60%,#a8873f 100%)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+.band{padding:clamp(40px,6vw,96px) max(5vw,18px)}
+.wrap{max-width:1140px;margin:0 auto}
+.gt{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;font:600 15px Manrope,sans-serif;letter-spacing:.02em;text-decoration:none;cursor:pointer;border:1px solid var(--gold);background:transparent;color:var(--gold2);transition:background .25s,color .25s}
+.btn:hover{background:rgba(217,185,104,.1)}
+.btn.solid{background:var(--g);color:#14110a;border:0}
+.btn.solid:hover{filter:brightness(1.06)}
+.btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+.btn:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;text-align:center;padding-bottom:clamp(30px,4vw,56px);overflow:hidden}
+.hero::before{content:"";position:absolute;left:50%;top:-38%;width:min(1100px,140vw);aspect-ratio:1;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(217,185,104,.20),rgba(217,185,104,.06) 45%,transparent 72%);pointer-events:none}
+.hero>*{position:relative}
+.mark{display:inline-flex;align-items:center;gap:14px;color:var(--gold);font-size:14px;font-weight:600;letter-spacing:.04em}
+.mark::before,.mark::after{content:"";width:40px;height:1px;background:var(--gold);opacity:.6}
+.hero h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(40px,6.4vw,76px);line-height:1.02;margin:22px auto 0;max-width:12em;text-wrap:balance;letter-spacing:-.01em}
+.hero p{font-size:18px;color:var(--silver);margin:22px auto 0;max-width:34em}
+</style>
+<section class="band hero">
+  <div class="wrap">
+    <span class="mark">Parrainage bancaire</span>
+    <h1>Gagne de l'argent grâce au <span class="gt">parrainage bancaire</span></h1>
+    <p>Les banques te paient pour ouvrir un compte chez elles, puis à chaque fois que tu invites quelqu'un à en ouvrir un.</p>
+  </div>
+</section>
+
+<style>
+.plans{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:22px;align-items:stretch}
+.plan{position:relative;border-radius:24px;padding:36px 28px 28px;display:flex;flex-direction:column;gap:22px;text-align:center;background:linear-gradient(180deg,#16161a,#0e0e11);border:1px solid var(--line);transition:transform .3s,border-color .3s,box-shadow .3s}
+.plan:hover{transform:translateY(-4px);border-color:rgba(217,185,104,.45)}
+.plan.top{border:1px solid transparent;background:linear-gradient(180deg,#1c1913,#0f0e0b) padding-box,var(--g) border-box;box-shadow:0 30px 80px -20px rgba(217,185,104,.28);transform:translateY(-14px)}
+.plan.top:hover{transform:translateY(-18px)}
+.plan.sel{box-shadow:0 0 0 2px var(--gold),0 30px 80px -20px rgba(217,185,104,.35)}
+.badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--g);color:#14110a;font-size:12px;font-weight:700;letter-spacing:.06em;padding:6px 16px;border-radius:999px;white-space:nowrap}
+.plan h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;font-weight:600;margin:0;letter-spacing:.01em}
+.rule{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent)}
+.lbl{font-size:13px;font-weight:600;color:var(--silver);letter-spacing:.04em}
+.amt{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1;white-space:nowrap;margin-top:6px}
+.amt.xl{font-size:clamp(64px,7.4vw,84px)}
+.amt.md{font-size:clamp(40px,4.6vw,50px);color:var(--ink)}
+.note{font-size:14px;color:var(--silver);margin-top:6px}
+.end{font-size:13px;font-weight:600;color:var(--gold2);letter-spacing:.03em}
+.plan .btn{margin-top:auto;width:100%}
+@media(max-width:880px){.plans{grid-template-columns:1fr!important;max-width:440px;margin:0 auto;gap:30px}.plan.top{transform:none;order:-1}.plan.top:hover{transform:translateY(-4px)}}
+</style>
+<section class="band" style="padding-top:clamp(20px,3vw,40px)">
+  <div class="wrap plans" id="plans"></div>
+</section>
+
+<style>
+.detail{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);scroll-margin-top:0}
+.hint{text-align:center;color:var(--silver);font-size:17px;margin:0}
+.hint b{font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;font-weight:600;display:block;color:var(--ink);margin-bottom:6px}
+.dh{text-align:center;margin-bottom:clamp(28px,4vw,48px)}
+.dh h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(34px,4.6vw,54px);font-weight:600;margin:14px 0 0;line-height:1.05}
+.dh p{color:var(--silver);margin:10px 0 0}
+.gain{border:1px solid var(--line);border-radius:20px;padding:clamp(22px,3vw,34px);margin-bottom:clamp(28px,4vw,44px);background:linear-gradient(180deg,#16161a,#0e0e11)}
+.gain h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:28px;font-weight:600;margin:0 0 18px}
+.gg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.gc{border-top:1px solid var(--gold);padding-top:12px}
+.gc h4{margin:0 0 8px;font-size:14px;font-weight:600;color:var(--gold2);letter-spacing:.02em}
+.gl{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:16px}
+.gl b{font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;font-weight:600;white-space:nowrap;color:var(--ink)}
+.gt-tot{display:flex;justify-content:flex-end;align-items:baseline;gap:14px;margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
+.gt-tot span{font-size:14px;font-weight:600;color:var(--silver)}
+.gt-tot b{font-family:"Cormorant Garamond",Georgia,serif;font-size:44px;font-weight:600;line-height:1}
+.vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.vbox h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:28px;font-weight:600;margin:0 0 16px}
+.vid{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#1d1a13,#0a0a0c 70%);border:1px solid var(--line)}
+.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--silver);font-size:14px;font-weight:500}
+.ph svg{width:66px;height:66px;display:block;margin:0 auto 12px}
+.vbox ol,.vbox ul{margin:20px 0 0;padding:0;list-style:none}
+.vbox li{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:16px;color:#e4e1da}
+.vbox li:last-child{border-bottom:0}
+.vbox li i{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:600 14px "Cormorant Garamond",serif;font-style:normal;border:1px solid var(--gold);color:var(--gold2)}
+.steps li i{background:var(--g);color:#14110a;border:0;font-size:15px}
+.conds{align-self:start;border:1px solid var(--line);border-radius:18px;padding:28px;background:linear-gradient(180deg,#16161a,#0e0e11)}
+.conds ul{margin-top:6px}
+.conds li{font-size:18px;font-weight:600;padding:16px 0;align-items:flex-start}
+.conds li i{margin-top:2px}
+.conds small{display:block;font-size:14px;font-weight:500;color:var(--gold2);margin-top:3px}
+.cgu{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;font-size:15px;font-weight:600;color:var(--gold2);text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(217,185,104,.5)}
+.cgu:hover{text-decoration-color:var(--gold2)}
+.easy{margin:8px 0 0;font-size:14px;color:var(--silver)}
+.go{display:flex;justify-content:center;margin-top:clamp(30px,4vw,48px)}
+.go .btn{min-width:min(100%,380px)}
+.detail.anim .wrap{animation:up .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media(max-width:760px){.vids{grid-template-columns:1fr;gap:40px}}
+</style>
+<section class="band detail" id="detail">
+  <div class="wrap" id="dwrap"><p class="hint"><b>Choisis ta banque</b>Clique sur « Découvre comment faire » pour voir les conditions et l'inscription.</p></div>
+</section>
+
+<style>
+footer{text-align:center;font-size:13px;color:#7d8087}
+footer p{margin:0 auto;max-width:56em}
+footer .sig{font-family:"Cormorant Garamond",Georgia,serif;font-size:22px;color:var(--gold);margin-bottom:14px}
+</style>
+<footer class="band">
+  <div class="wrap">
+    <p class="sig">Parrainage bancaire</p>
+    <p>Ce sont mes liens de parrainage personnels : je reçois aussi une prime quand tu ouvres un compte avec, sans que ça change la tienne. Montants vérifiés le 5 décembre 2026, à titre indicatif : seules les conditions officielles de chaque banque font foi. <span id="cgus"></span></p>
+  </div>
+</footer>
+
+<script>
+{
+/* ===== À MODIFIER ICI =====
+   inscription : ce que la personne touche en ouvrant son compte
+   parrainage  : ce qu'elle touchera ensuite pour chaque personne qu'elle invite
+   lien        : ton lien de parrainage
+   fin         : date de fin "AAAA-MM-JJ" ou null
+   conditions : [texte, précision entre parenthèses]
+   paliers : détail de la prime, [ce que tu fais, montant]
+   vidInscription : nom du fichier MP4 (ex. "bourso-inscription.mp4") */
+const BANQUES=[
+ {nom:"BoursoBank",paliers:[{titre:"À l'ouverture du compte",lignes:[["Ton compte est ouvert","60 €"]]},{titre:"Ton premier versement (dans les 30 jours)",lignes:[["Tu verses de 1 à 49 €","10 €"],["Tu verses de 50 à 299 €","40 €"],["Tu verses 300 € ou plus","80 €"]]},{titre:"Tu utilises ta carte au moins une fois par mois",lignes:[["1er mois","20 €"],["2e mois","30 €"],["3e mois","30 €"]]}],cgu:"https://www.boursobank.com/bon-plan/parrainage-boursobank",inscription:"220 €",inscNote:"au maximum, versés en plusieurs fois",parrainage:"Variable",parrNote:"montant affiché dans ton appli",fin:"2026-12-08",lien:"",top:true,
+  conditions:[["Première ouverture de compte chez BoursoBank","compte pro exclu"],["Dépôt de 10 € minimum dans les 30 jours","récupérable immédiatement"],["Une dépense par mois avec la carte, pendant 3 mois","un abonnement Netflix, Spotify… suffit"]],
+  etapes:["Clique sur « Je m'inscris » plus bas","Choisis ta carte et remplis le formulaire","Envoie tes justificatifs et signe en ligne","Fais ton premier versement dans les 30 jours (300 € pour la prime maximale)","Utilise ta carte une fois par mois pendant 3 mois"],
+  vidInscription:""},
+ {nom:"Fortuneo",paliers:[{titre:"À l'ouverture du compte",lignes:[["Compte ouvert avec la carte Fosfo + 300 € versés dans les 6 jours","90 €"]]}],cgu:"https://www.fortuneo.fr/parrainage",inscription:"90 €",inscNote:"avec la carte gratuite Fosfo",parrainage:"90 €",parrNote:"par personne invitée",fin:"2026-12-31",lien:"",
+  conditions:[["Première ouverture de compte chez Fortuneo",""],["Dépôt de 300 € minimum dans les 6 jours","récupérable immédiatement"],["Saisir mon code parrain pendant l'inscription",""]],
+  etapes:["Clique sur « Je m'inscris » plus bas","Choisis la carte Fosfo","Remplis le formulaire en saisissant mon code parrain","Envoie tes justificatifs et signe en ligne","Verse 300 € dans les 6 jours : la prime arrive"],
+  vidInscription:""},
+ {nom:"Hello bank!",minParrain:50,paliers:[{titre:"À l'ouverture du compte",lignes:[["Compte Hello One ouvert via mon invitation","80 €"]]}],cgu:"https://www.hellobank.fr/fr/parrainage/reglement-parrainage/",inscription:"80 €",inscNote:"avec l'offre Hello One",parrainage:"20 €",parrNote:"par personne invitée",fin:"2026-12-08",lien:"",
+  conditions:[["Ne jamais avoir eu de compte Hello bank!",""],["S'inscrire via mon invitation","ouverture définitive validée par la banque"]],
+  etapes:["Clique sur « Je m'inscris » plus bas","Choisis l'offre Hello One","Remplis le formulaire depuis ton téléphone","Envoie tes justificatifs et signe en ligne","La prime arrive environ 20 jours après l'ouverture"],
+  vidInscription:""},
+ {nom:"Qonto",cgu:"https://legal.qonto.com/fr#template-sgg6qxpp9",inscription:"160 €",inscNote:"au maximum, pour un compte professionnel",parrainage:"160 €",parrNote:"au maximum, par entreprise invitée",fin:null,lien:"",
+  paliers:[{titre:"Tu dépenses 50 € avec ta carte physique",lignes:[["Dans les 60 jours après l'activation du compte","80 €"]]},{titre:"Tu dépenses 3 000 € avec ta carte physique",lignes:[["Dans les 60 jours après l'activation, en une ou plusieurs fois","80 €"]]}],
+  conditions:[["Avoir un numéro SIRET","auto-entrepreneur, société, association…"],["Ne jamais avoir eu de compte Qonto",""],["Dépenser 50 € avec ta carte physique dans les 60 jours","les achats de ton activité suffisent"]],
+  etapes:["Clique sur « Je m'inscris » plus bas","Choisis ton offre et renseigne ton entreprise","Envoie ta pièce d'identité et les documents de ton entreprise","Commande ta carte physique et active ton compte","Dépense 50 € avec la carte dans les 60 jours"],
+  vidInscription:""}
+];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+function endTxt(f){if(!f)return"Offre en cours";const [y,m,d]=f.split("-").map(Number),dt=new Date(y,m-1,d),n=Math.round((dt-today)/864e5);
+  const s=dt.toLocaleDateString("fr-FR",{day:"numeric",month:"long"});
+  return n<0?"Offre terminée":n===0?"Dernier jour aujourd'hui":n<=10?"Plus que "+n+" jour"+(n>1?"s":""):"Jusqu'au "+s}
+
+const plans=document.getElementById("plans");
+/* Une banque avec minParrain est masquée tant que sa prime de parrainage est inférieure à ce seuil */
+const num=v=>{const m=String(v).replace(/\s/g,"").match(/\d+/);return m?+m[0]:null};
+const VISIBLES=BANQUES.filter(b=>!b.minParrain||(num(b.parrainage)!==null&&num(b.parrainage)>=b.minParrain));
+plans.style.setProperty("--n",VISIBLES.length);
+if(VISIBLES.length<3)plans.style.maxWidth=(VISIBLES.length*380)+"px";
+document.getElementById("cgus").innerHTML="Conditions officielles : "+VISIBLES.map(b=>'<a href="'+esc(b.cgu)+'" target="_blank" rel="noopener">'+esc(b.nom)+'</a>').join(" · ")+".";
+plans.innerHTML=VISIBLES.map((b,i)=>
+  '<article class="plan'+(b.top?' top':'')+'">'+(b.top?'<span class="badge">Meilleure offre</span>':'')
+  +'<h2>'+esc(b.nom)+'</h2><div class="rule"></div>'
+  +'<div><div class="lbl">Prime à l\'inscription</div><div class="amt xl gt">'+esc(b.inscription)+'</div><div class="note">'+esc(b.inscNote)+'</div></div>'
+  +'<div class="rule"></div>'
+  +'<div><div class="lbl">Prime de parrainage</div><div class="amt md">'+esc(b.parrainage)+'</div><div class="note">'+esc(b.parrNote)+'</div></div>'
+  +'<div class="end">'+esc(endTxt(b.fin))+'</div>'
+  +'<button class="btn'+(b.top?' solid':'')+'" data-i="'+i+'" aria-controls="detail">Découvre comment faire</button>'
+  +'</article>').join("");
+
+const play='<svg viewBox="0 0 66 66" aria-hidden="true"><defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a8873f"/><stop offset=".5" stop-color="#f3e2ad"/><stop offset="1" stop-color="#a8873f"/></linearGradient></defs><circle cx="33" cy="33" r="31" fill="none" stroke="url(#pg)" stroke-width="1.5"/><path d="M27 21 L46 33 L27 45Z" fill="url(#pg)"/></svg>';
+const vid=f=>'<div class="vid">'+(f?'<video controls preload="metadata" playsinline src="'+esc(f)+'"></video>':'<div class="ph"><div>'+play+'Vidéo bientôt disponible</div></div>')+'</div>';
+const det=document.getElementById("detail"),dw=document.getElementById("dwrap");
+
+function show(i){
+  const b=VISIBLES[i];
+  plans.querySelectorAll(".plan").forEach((p,j)=>p.classList.toggle("sel",j===i));
+  dw.innerHTML='<div class="dh"><span class="mark">'+esc(b.nom)+'</span><h2>Comment faire, <span class="gt">pas à pas</span></h2><p>'+esc(b.inscription)+' pour toi à l\'inscription · '+esc(endTxt(b.fin))+'</p></div>'
+   +'<div class="gain"><h3>Ce que tu gagnes, étape par étape</h3><div class="gg">'+b.paliers.map(g=>'<div class="gc"><h4>'+esc(g.titre)+'</h4>'+g.lignes.map(l=>'<div class="gl"><span>'+esc(l[0])+'</span><b>'+esc(l[1])+'</b></div>').join('')+'</div>').join('')+'</div><div class="gt-tot"><span>Total maximum</span><b class="gt">'+esc(b.inscription)+'</b></div></div>'
+   +'<div class="vids"><div class="vbox conds"><h3>Les conditions</h3><ul>'+b.conditions.map(c=>'<li><i>✓</i><span>'+esc(c[0])+(c[1]?'<small>('+esc(c[1])+')</small>':'')+'</span></li>').join('')+'</ul><a class="cgu" href="'+esc(b.cgu)+'" target="_blank" rel="noopener">Lire les conditions officielles de l\'offre '+esc(b.nom)+' ↗</a><p class="easy">C\'est tout : une fois ces conditions remplies, la prime arrive sur ton compte.</p></div>'
+   +'<div class="vbox steps"><h3>Comment s\'inscrire</h3>'+vid(b.vidInscription)+'<ol>'+b.etapes.map((c,k)=>'<li><i>'+(k+1)+'</i><span>'+esc(c)+'</span></li>').join('')+'</ol></div></div>'
+   +'<div class="go">'+(b.lien?'<a class="btn solid" href="'+esc(b.lien)+'" target="_blank" rel="noopener sponsored">Je m\'inscris chez '+esc(b.nom)+'</a>':'<span class="btn solid" aria-disabled="true">Lien bientôt disponible</span>')+'</div>';
+  det.classList.remove("anim");void det.offsetWidth;det.classList.add("anim");
+  det.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"});
+}
+plans.addEventListener("click",e=>{const t=e.target.closest("[data-i]");if(t)show(+t.dataset.i)});
+}
+</script>
+</body>
+</html>
