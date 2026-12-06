@@ -106,6 +106,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system
 .cgu{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;font-size:15px;font-weight:600;color:var(--gold2);text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(217,185,104,.5)}
 .cgu:hover{text-decoration-color:var(--gold2)}
 .easy{margin:8px 0 0;font-size:14px;color:var(--silver)}
+.code{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:clamp(30px,4vw,48px);text-align:center}
+.code span{font-size:14px;font-weight:600;color:var(--silver)}
+.code b{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(38px,5vw,52px);font-weight:600;letter-spacing:.08em;color:var(--gold2);border:1px dashed var(--gold);border-radius:16px;padding:6px 28px}
+.code .btn{min-height:46px}
 .go{display:flex;justify-content:center;margin-top:clamp(30px,4vw,48px)}
 .go .btn{min-width:min(100%,380px)}
 .detail.anim .wrap{animation:up .5s cubic-bezier(.2,.7,.2,1)}
@@ -134,6 +138,7 @@ footer .sig{font-family:"Cormorant Garamond",Georgia,serif;font-size:22px;color:
    inscription : ce que la personne touche en ouvrant son compte
    parrainage  : ce qu'elle touchera ensuite pour chaque personne qu'elle invite
    lien        : ton lien de parrainage
+   code        : ton code parrain (affiché avec un bouton Copier)
    fin         : date de fin "AAAA-MM-JJ" ou null
    conditions : [texte, précision entre parenthèses]
    paliers : détail de la prime, [ce que tu fais, montant]
@@ -143,7 +148,7 @@ const BANQUES=[
   conditions:[["Première ouverture de compte chez BoursoBank","compte pro exclu"],["Dépôt de 10 € minimum dans les 30 jours","récupérable immédiatement"],["Une dépense par mois avec la carte, pendant 3 mois","un abonnement Netflix, Spotify… suffit"]],
   etapes:["Clique sur « Je m'inscris » plus bas","Choisis ta carte et remplis le formulaire","Envoie tes justificatifs et signe en ligne","Fais ton premier versement dans les 30 jours (300 € pour la prime maximale)","Utilise ta carte une fois par mois pendant 3 mois"],
   vidInscription:""},
- {nom:"Fortuneo",paliers:[{titre:"À l'ouverture du compte",lignes:[["Compte ouvert avec la carte Fosfo + 300 € versés dans les 6 jours","90 €"]]}],cgu:"https://www.fortuneo.fr/parrainage",inscription:"90 €",inscNote:"avec la carte gratuite Fosfo",parrainage:"90 €",parrNote:"par personne invitée",fin:"2026-12-31",lien:"",
+ {nom:"Fortuneo",paliers:[{titre:"À l'ouverture du compte",lignes:[["Compte ouvert avec la carte Fosfo + 300 € versés dans les 6 jours","90 €"]]}],cgu:"https://www.fortuneo.fr/parrainage",inscription:"90 €",inscNote:"avec la carte gratuite Fosfo",parrainage:"90 €",parrNote:"par personne invitée",fin:"2026-12-31",lien:"https://www.fortuneo.fr/parrainage?code=14157937",code:"14157937",
   conditions:[["Première ouverture de compte chez Fortuneo",""],["Dépôt de 300 € minimum dans les 6 jours","récupérable immédiatement"],["Saisir mon code parrain pendant l'inscription",""]],
   etapes:["Clique sur « Je m'inscris » plus bas","Choisis la carte Fosfo","Remplis le formulaire en saisissant mon code parrain","Envoie tes justificatifs et signe en ligne","Verse 300 € dans les 6 jours : la prime arrive"],
   vidInscription:""},
@@ -192,11 +197,13 @@ function show(i){
    +'<div class="gain"><h3>Ce que tu gagnes, étape par étape</h3><div class="gg">'+b.paliers.map(g=>'<div class="gc"><h4>'+esc(g.titre)+'</h4>'+g.lignes.map(l=>'<div class="gl"><span>'+esc(l[0])+'</span><b>'+esc(l[1])+'</b></div>').join('')+'</div>').join('')+'</div><div class="gt-tot"><span>Total maximum</span><b class="gt">'+esc(b.inscription)+'</b></div></div>'
    +'<div class="vids"><div class="vbox conds"><h3>Les conditions</h3><ul>'+b.conditions.map(c=>'<li><i>✓</i><span>'+esc(c[0])+(c[1]?'<small>('+esc(c[1])+')</small>':'')+'</span></li>').join('')+'</ul><a class="cgu" href="'+esc(b.cgu)+'" target="_blank" rel="noopener">Lire les conditions officielles de l\'offre '+esc(b.nom)+' ↗</a><p class="easy">C\'est tout : une fois ces conditions remplies, la prime arrive sur ton compte.</p></div>'
    +'<div class="vbox steps"><h3>Comment s\'inscrire</h3>'+vid(b.vidInscription)+'<ol>'+b.etapes.map((c,k)=>'<li><i>'+(k+1)+'</i><span>'+esc(c)+'</span></li>').join('')+'</ol></div></div>'
+   +(b.code?'<div class="code"><span>Mon code parrain à saisir pendant l\'inscription</span><b>'+esc(b.code)+'</b><button class="btn" data-copy="'+esc(b.code)+'">Copier le code</button></div>':'')
    +'<div class="go">'+(b.lien?'<a class="btn solid" href="'+esc(b.lien)+'" target="_blank" rel="noopener sponsored">Je m\'inscris chez '+esc(b.nom)+'</a>':'<span class="btn solid" aria-disabled="true">Lien bientôt disponible</span>')+'</div>';
   det.classList.remove("anim");void det.offsetWidth;det.classList.add("anim");
   det.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"});
 }
 plans.addEventListener("click",e=>{const t=e.target.closest("[data-i]");if(t)show(+t.dataset.i)});
+dw.addEventListener("click",async e=>{const b=e.target.closest("[data-copy]");if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent="Code copié ✓"}catch(err){b.textContent="Code : "+b.dataset.copy}setTimeout(()=>{b.textContent="Copier le code"},2000)});
 }
 </script>
 </body>
