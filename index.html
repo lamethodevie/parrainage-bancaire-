@@ -98,6 +98,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system
 .vbox li:last-child{border-bottom:0}
 .vbox li i{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:600 14px "Cormorant Garamond",serif;font-style:normal;border:1px solid var(--gold);color:var(--gold2)}
 .steps li i{background:var(--g);color:#14110a;border:0;font-size:15px}
+.steps li.key{background:rgba(217,185,104,.1);border:1px solid var(--gold);border-radius:14px;padding:14px;margin:6px 0;font-weight:600}
+.kc{color:var(--gold2);font-size:20px;letter-spacing:.06em;white-space:nowrap}
 .conds{align-self:start;border:1px solid var(--line);border-radius:18px;padding:28px;background:linear-gradient(180deg,#16161a,#0e0e11)}
 .conds ul{margin-top:6px}
 .conds li{font-size:18px;font-weight:600;padding:16px 0;align-items:flex-start}
@@ -141,6 +143,7 @@ footer .sig{font-family:"Cormorant Garamond",Georgia,serif;font-size:22px;color:
    code        : ton code parrain (affiché avec un bouton Copier)
    fin         : date de fin "AAAA-MM-JJ" ou null
    conditions : [texte, précision entre parenthèses]
+   etapes : {code} dans une étape affiche le code parrain en évidence
    paliers : détail de la prime, [ce que tu fais, montant]
    vidInscription : nom du fichier MP4 (ex. "bourso-inscription.mp4") */
 const BANQUES=[
@@ -149,8 +152,8 @@ const BANQUES=[
   etapes:["Clique sur « Je m'inscris » plus bas","Choisis ta carte et remplis le formulaire","Envoie tes justificatifs et signe en ligne","Fais ton premier versement dans les 30 jours (300 € pour la prime maximale)","Utilise ta carte une fois par mois pendant 3 mois"],
   vidInscription:""},
  {nom:"Fortuneo",paliers:[{titre:"À l'ouverture du compte",lignes:[["Compte ouvert avec la carte Fosfo + 300 € versés dans les 6 jours","90 €"]]}],cgu:"https://www.fortuneo.fr/parrainage",inscription:"90 €",inscNote:"avec la carte gratuite Fosfo",parrainage:"90 €",parrNote:"par personne invitée",fin:"2026-12-31",lien:"https://www.fortuneo.fr/parrainage?code=14157937",code:"14157937",
-  conditions:[["Première ouverture de compte chez Fortuneo",""],["Dépôt de 300 € minimum dans les 6 jours","récupérable immédiatement"],["Une dépense par mois avec la carte","un abonnement Netflix, Spotify… suffit"],["Saisir mon code parrain pendant l'inscription",""]],
-  etapes:["Clique sur « Je m'inscris » plus bas","Choisis la carte Fosfo","Remplis le formulaire en saisissant mon code parrain","Envoie tes justificatifs et signe en ligne","Verse 300 € dans les 6 jours","Utilise ta carte au moins une fois par mois (un abonnement suffit)"],
+  conditions:[["Première ouverture de compte chez Fortuneo",""],["Dépôt de 300 € minimum dans les 6 jours","récupérable immédiatement"],["Une dépense par mois avec la carte","un abonnement Netflix, Spotify… suffit"]],
+  etapes:["Clique sur « Je m'inscris chez Fortuneo » plus bas","Choisis la carte Fosfo et remplis le formulaire","Saisis mon code parrain {code} dans le champ « Code parrain » : sans lui, pas de prime","Envoie tes justificatifs et signe en ligne"],
   vidInscription:""},
  {nom:"Hello bank!",minParrain:50,paliers:[{titre:"À l'ouverture du compte",lignes:[["Compte Hello One ouvert via mon invitation","80 €"]]}],cgu:"https://www.hellobank.fr/fr/parrainage/reglement-parrainage/",inscription:"80 €",inscNote:"avec l'offre Hello One",parrainage:"20 €",parrNote:"par personne invitée",fin:"2026-12-08",lien:"",
   conditions:[["Ne jamais avoir eu de compte Hello bank!",""],["S'inscrire via mon invitation","ouverture définitive validée par la banque"]],
@@ -196,7 +199,7 @@ function show(i){
   dw.innerHTML='<div class="dh"><span class="mark">'+esc(b.nom)+'</span><h2>Comment faire, <span class="gt">pas à pas</span></h2><p>'+esc(b.inscription)+' pour toi à l\'inscription · '+esc(endTxt(b.fin))+'</p></div>'
    +'<div class="gain"><h3>Ce que tu gagnes, étape par étape</h3><div class="gg">'+b.paliers.map(g=>'<div class="gc"><h4>'+esc(g.titre)+'</h4>'+g.lignes.map(l=>'<div class="gl"><span>'+esc(l[0])+'</span><b>'+esc(l[1])+'</b></div>').join('')+'</div>').join('')+'</div><div class="gt-tot"><span>Total maximum</span><b class="gt">'+esc(b.inscription)+'</b></div></div>'
    +'<div class="vids"><div class="vbox conds"><h3>Les conditions</h3><ul>'+b.conditions.map(c=>'<li><i>✓</i><span>'+esc(c[0])+(c[1]?'<small>('+esc(c[1])+')</small>':'')+'</span></li>').join('')+'</ul><a class="cgu" href="'+esc(b.cgu)+'" target="_blank" rel="noopener">Lire les conditions officielles de l\'offre '+esc(b.nom)+' ↗</a><p class="easy">C\'est tout : une fois ces conditions remplies, la prime arrive sur ton compte.</p></div>'
-   +'<div class="vbox steps"><h3>Comment s\'inscrire</h3>'+vid(b.vidInscription)+'<ol>'+b.etapes.map((c,k)=>'<li><i>'+(k+1)+'</i><span>'+esc(c)+'</span></li>').join('')+'</ol></div></div>'
+   +'<div class="vbox steps"><h3>Comment s\'inscrire</h3>'+vid(b.vidInscription)+'<ol>'+b.etapes.map((c,k)=>{const key=c.includes('{code}');return '<li'+(key?' class="key"':'')+'><i>'+(k+1)+'</i><span>'+esc(c).replace('{code}','<b class="kc">'+esc(b.code||'')+'</b>')+'</span></li>'}).join('')+'</ol></div></div>'
    +(b.code?'<div class="code"><span>Mon code parrain à saisir pendant l\'inscription</span><b>'+esc(b.code)+'</b><button class="btn" data-copy="'+esc(b.code)+'">Copier le code</button></div>':'')
    +'<div class="go">'+(b.lien?'<a class="btn solid" href="'+esc(b.lien)+'" target="_blank" rel="noopener sponsored">Je m\'inscris chez '+esc(b.nom)+'</a>':'<span class="btn solid" aria-disabled="true">Lien bientôt disponible</span>')+'</div>';
   det.classList.remove("anim");void det.offsetWidth;det.classList.add("anim");
