@@ -37,12 +37,16 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system
 .mark{display:inline-flex;align-items:center;gap:14px;color:var(--gold);font-size:14px;font-weight:600;letter-spacing:.04em}
 .mark::before,.mark::after{content:"";width:40px;height:1px;background:var(--gold);opacity:.6}
 .hero h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(40px,6.4vw,76px);line-height:1.02;margin:22px auto 0;max-width:12em;text-wrap:balance;letter-spacing:-.01em}
+.hero .tot{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(28px,4vw,44px);font-weight:600;line-height:1.1;color:var(--ink);margin:26px auto 0;max-width:none}
+.hero .tot b{font-size:1.35em;font-weight:700;white-space:nowrap}
+.hero .tot span{display:block;font-family:Manrope,sans-serif;font-size:15px;font-weight:600;color:var(--gold2);letter-spacing:.03em;margin-top:8px}
 .hero p{font-size:18px;color:var(--silver);margin:22px auto 0;max-width:34em}
 </style>
 <section class="band hero">
   <div class="wrap">
     <span class="mark">Parrainage bancaire</span>
     <h1>Gagne de l'argent grâce au <span class="gt">parrainage bancaire</span></h1>
+    <p class="tot">Jusqu'à <b class="gt" id="total">470 €</b> à gagner<span id="totnote">en t'inscrivant dans les 3 banques</span></p>
     <p>Les banques te paient pour ouvrir un compte chez elles, puis à chaque fois que tu invites quelqu'un à en ouvrir un.</p>
   </div>
 </section>
@@ -177,6 +181,10 @@ const plans=document.getElementById("plans");
 const num=v=>{const m=String(v).replace(/\s/g,"").match(/\d+/);return m?+m[0]:null};
 const VISIBLES=BANQUES.filter(b=>!b.minParrain||(num(b.parrainage)!==null&&num(b.parrainage)>=b.minParrain));
 plans.style.setProperty("--n",VISIBLES.length);
+/* Total : somme des primes d'inscription des banques affichées */
+const TOT=VISIBLES.reduce((t,b)=>t+(num(b.inscription)||0),0);
+document.getElementById("total").textContent=TOT.toLocaleString("fr-FR")+" €";
+document.getElementById("totnote").textContent="en t'inscrivant dans les "+VISIBLES.length+" banques";
 if(VISIBLES.length<3)plans.style.maxWidth=(VISIBLES.length*380)+"px";
 document.getElementById("cgus").innerHTML="Conditions officielles : "+VISIBLES.map(b=>'<a href="'+esc(b.cgu)+'" target="_blank" rel="noopener">'+esc(b.nom)+'</a>').join(" · ")+".";
 plans.innerHTML=VISIBLES.map((b,i)=>
