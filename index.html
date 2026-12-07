@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Parrainage bancaire</title>
+<script data-goatcounter="https://thibautreucherand.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -226,8 +227,12 @@ function show(i){
   det.classList.remove("anim");void det.offsetWidth;det.classList.add("anim");
   det.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"});
 }
-plans.addEventListener("click",e=>{const t=e.target.closest("[data-i]");if(t)show(+t.dataset.i)});
-dw.addEventListener("click",async e=>{const b=e.target.closest("[data-copy]");if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent="Code copié ✓"}catch(err){b.textContent="Code : "+b.dataset.copy}setTimeout(()=>{b.textContent="Copier le code"},2000)});
+/* Statistiques GoatCounter (version Netlify uniquement) */
+const slug=n=>n.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const track=(p,t)=>{try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:p,title:t,event:true})}catch(e){}};
+plans.addEventListener("click",e=>{const t=e.target.closest("[data-i]");if(t){const b=VISIBLES[+t.dataset.i];track("comment-faire-"+slug(b.nom),"Comment faire "+b.nom);show(+t.dataset.i)}});
+dw.addEventListener("click",e=>{const a=e.target.closest("a.btn.solid");if(!a)return;const n=(dw.querySelector(".dh .mark")||{}).textContent||"";track("inscription-"+slug(n),"Inscription "+n)});
+dw.addEventListener("click",async e=>{const b=e.target.closest("[data-copy]");if(!b)return;{const n=(dw.querySelector(".dh .mark")||{}).textContent||"";track("copie-code-"+slug(n),"Copie du code "+n)}try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent="Code copié ✓"}catch(err){b.textContent="Code : "+b.dataset.copy}setTimeout(()=>{b.textContent="Copier le code"},2000)});
 }
 </script>
 </body>
